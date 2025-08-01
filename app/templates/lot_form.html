@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Parking Lot{% endblock %}
+{% block content %}
+<h2>{{ action }} Parking Lot</h2>
+<form method="POST" class="mb-3">
+    <div class="mb-2">
+      Name: <input class="form-control" type="text" name="name" value="{{ lot.name if lot else '' }}" required>
+    </div>
+    <div class="mb-2">
+      Address: <input class="form-control" type="text" name="address" value="{{ lot.address if lot else '' }}" required>
+    </div>
+    <div class="mb-2">
+      Pincode: <input class="form-control" type="text" name="pincode" value="{{ lot.pincode if lot else '' }}" required>
+    </div>
+    <div class="mb-2">
+      Price per hour: <input class="form-control" type="number" step="0.01" name="price_per_hour" value="{{ lot.price_per_hour if lot else '20.0' }}" required>
+    </div>
+    <div class="mb-2">
+      Max spots: <input class="form-control" type="number" name="max_spots" min="1" value="{{ lot.max_spots if lot else '10' }}" required>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ action }}</button>
+</form>
+<a class="btn btn-secondary" href="{{ url_for('admin_bp.admin_dashboard') }}">Back to Dashboard</a>
+{% endblock %}

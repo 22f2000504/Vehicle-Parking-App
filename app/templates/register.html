@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register - Vehicle Parking App{% endblock %}
+{% block content %}
+<h2>Register</h2>
+{% for field, errors in form.errors.items() %}
+    <p><strong>{{ field }}:</strong> {{ errors|join(", ") }}</p>
+{% endfor %}
+<form method="POST" class="mb-3">
+    {{ form.hidden_tag() }}
+    <div class="mb-2">
+      {{ form.email.label }} {{ form.email(class_='form-control', size=32) }}
+    </div>
+    <div class="mb-2">
+      {{ form.full_name.label }} {{ form.full_name(class_='form-control', size=32) }}
+    </div>
+    <div class="mb-2">
+      {{ form.password.label }} {{ form.password(class_='form-control', size=32) }}
+    </div>
+    <div class="mb-2">
+      {{ form.confirm.label }} {{ form.confirm(class_='form-control', size=32) }}
+    </div>
+    {{ form.submit(class_="btn btn-primary") }}
+</form>
+<a href="{{ url_for('auth.login') }}">Already have an account? Login here</a>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Users List - Vehicle Parking App{% endblock %}
+{% block content %}
+<h2>All Registered Users</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Full Name</th><th>Email</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.full_name }}</td>
+        <td>{{ user.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a class="btn btn-secondary" href="{{ url_for('admin_bp.admin_dashboard') }}">Back to Dashboard</a>
+{% endblock %}

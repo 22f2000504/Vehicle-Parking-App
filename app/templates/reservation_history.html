@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reservation History{% endblock %}
+{% block content %}
+<h2>Your Reservation History</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Spot ID</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Cost (₹)</th>
+    </tr>
+    {% for r in reservations %}
+    <tr>
+        <td>{{ r.spot_id }}</td>
+        <td>{{ r.start_time }}</td>
+        <td>{{ r.end_time if r.end_time else '--' }}</td>
+        <td>{{ r.cost if r.end_time else '--' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a class="btn btn-secondary" href="{{ url_for('user_bp.user_dashboard') }}">Back to Dashboard</a>
+{% endblock %}

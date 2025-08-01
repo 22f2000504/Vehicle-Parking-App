@@ -1,14 +1,11 @@
-# App DEV1 Project
-# 🚗 Vehicle Parking App - V1
+# Vehicle Parking App (Flask + SQLite)
 
-A simple multi-user app to manage 4-wheeler parking.
+Multi-user parking lot management app.  
+- Admin: Manage parking lots and users (no deletion of lots).
+- Users: Register, reserve/release spots, view reservations.
 
-This app lets:
-- 🛠️ **Admins** add parking lots, manage spots, and keep things organized.
-- 👥 **Users** park their cars, check availability, and track their parking.
+**Default Admin Credentials:**  
+- Email: admin@admin.com  
+- Password: admin
 
-Right now, it supports only 4-wheelers and is perfect for offices, malls, or apartment complexes.
-
-> Just the basics — simple, clear, and ready to grow.
-
----
+Run with:
